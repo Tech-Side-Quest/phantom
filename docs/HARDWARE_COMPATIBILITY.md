@@ -8,6 +8,9 @@ Status levels:
   That proves the models load and run on that OS, **not** that it works on your PC, your camera or your GPU.
 * **Automated tests only**: unit tests pass in CI on GitHub-hosted runners. That proves installation and
   platform-independent logic, **not** model inference quality or speed.
+* **Install-verified (real machine)**: the documented install ran as written on real hardware and the real
+  models loaded and ran (`python scripts/doctor.py --deep`), but no end-to-end video has been processed,
+  so extraction quality and speed are not established.
 * **Experimental**: code paths exist and are expected to work, but nobody has confirmed it yet.
 * **Untested**: no evidence either way.
 * **Unsupported**: known not to work.
@@ -20,6 +23,7 @@ Status levels:
 | Windows (Server 2025 runner) | x86_64, hosted VM | CPU | **CI-verified (hosted runner)** | unit tests + [real-model workflow](https://github.com/Tech-Side-Quest/phantom/actions/workflows/models.yml): 10 model/integration tests passed; Falcon 0.79 s load, 500 ms per 2 s window. Not yet confirmed on a real Windows 11 PC |
 | Windows 11 | NVIDIA GPU | CUDA | **Experimental / untested** | — ([issue](https://github.com/Tech-Side-Quest/phantom/issues?q=label%3Awindows)) |
 | Linux x86_64 (Ubuntu 26.04 runner) | x86_64, hosted VM | CPU | **CI-verified (hosted runner)** | unit tests + [real-model workflow](https://github.com/Tech-Side-Quest/phantom/actions/workflows/models.yml): 10 model/integration tests passed; Falcon 0.99 s load, 605 ms per 2 s window |
+| Linux x86_64 (Ubuntu 22.04.5) | x86_64 server, 16 cores, 33.5 GB RAM, no GPU | CPU | **Install-verified (real machine)** | fresh clone, [INSTALL_LINUX.md](INSTALL_LINUX.md) followed as written (2026-12-29); 124 unit tests passed; `doctor.py --deep` clean; Falcon CPU smoke 0.66 s load, 451 ms per 2 s window (synthetic input) |
 | Linux x86_64 | NVIDIA GPU | CUDA | **Experimental / untested** | — |
 | Linux aarch64 | CPU | CPU | **Untested** | wheels exist for every pinned package |
 | any | AMD ROCm, Intel XPU, DirectML | — | **Not supported** | not implemented; contributions welcome with evidence |

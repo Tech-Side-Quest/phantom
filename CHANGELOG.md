@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* **Docs:** `INSTALL_LINUX.md` and `HARDWARE_COMPATIBILITY.md` record a verified real-machine CPU install
+  (fresh-clone walkthrough of the Linux guide on Ubuntu 22.04.5 x86_64; setup self-test, `doctor.py --deep`,
+  Falcon CPU smoke), from the walkthrough in #7. No code changes.
+
 ## v0.2.0: Programmable Attention (2026-12-26, experimental)
 
 *Small models. Massive possibilities.*
