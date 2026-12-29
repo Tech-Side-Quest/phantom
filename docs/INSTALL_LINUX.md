@@ -1,7 +1,11 @@
 # Install on Linux
 
-> **Status: untested on real hardware.** Only the unit tests have run, in CI on a hosted Ubuntu runner.
-> Reports from real machines are welcome, especially NVIDIA GPUs:
+> **Status: install-verified on one real machine (CPU).** On 2026-12-29 this guide was followed as written on a
+> fresh clone, Ubuntu 22.04.5 LTS, x86_64, 16 cores, 33.5 GB RAM, no GPU: `scripts/setup.py` passed its self-test,
+> `python scripts/doctor.py --deep` found no problems, and Falcon ran on the CPU (0.66 s load, 451 ms per 2 s
+> window, synthetic input, from `doctor.py --deep`). No end-to-end video has been processed, so extraction
+> quality is not established — see [hardware compatibility](HARDWARE_COMPATIBILITY.md).
+> Reports from more machines are welcome, especially NVIDIA GPUs:
 > [hardware report](https://github.com/Tech-Side-Quest/phantom/issues/new?template=hardware_report.yml).
 
 ## Requirements
